@@ -51,7 +51,7 @@ Füge folgenden Block ganz links (ohne Einrückung) in deine `configuration.yaml
 
 ```yaml
 kwb_comfort3:
-  host: 192.168.178.172
+  host: 192.168.178.xxx
   port: 4196
 ```
 
