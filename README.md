@@ -51,7 +51,7 @@ Füge folgenden Block ganz links (ohne Einrückung) in deine `configuration.yaml
 
 ```yaml
 kwb_comfort3:
-  host: 192.168.178.172
+  host: 192.168.178.XXX
   port: 4196
   # Optional: Kalibrierung der Pellet-Verbrauchsschätzung
   pellet_kg_per_hour: 12.0   # kg/h bei 100 % Dauerlauf der Einschubschnecke (Standard: 12.0)
