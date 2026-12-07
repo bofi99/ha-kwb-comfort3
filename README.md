@@ -155,7 +155,7 @@ In [`examples/dashboard_heizung.yaml`](examples/dashboard_heizung.yaml) liegt ei
 
 Ein großes Dankeschön an die Community und die bestehenden KWB-Projekte, ohne deren Vorarbeit diese Integration nicht möglich gewesen wäre:
 
-- **[KWB-RS485-Protokolltabelle (Google Sheets)](https://docs.google.com/spreadsheets/d/10MINhWYiCHi0YkDenoOcgA2ugiFmbXnZF5QooIOe2X0/edit?usp=sharing)** – maßgebliche Referenz für die Byte-Offsets, Skalierungen und Bitmasken der `0x20`- (`SENSE`) und `0x21`- (`CTRL`) Telegramme.
+- **[alangibson/pykwb](https://github.com/alangibson/pykwb)** & die von ihm zusammengestellte **[KWB-RS485-Protokolltabelle (Google Sheets)](https://docs.google.com/spreadsheets/d/10MINhWYiCHi0YkDenoOcgA2ugiFmbXnZF5QooIOe2X0/edit?usp=sharing)** – maßgebliche Referenz für die Byte-Offsets, Skalierungen und Bitmasken der `0x20`- (`SENSE`) und `0x21`- (`CTRL`) Telegramme.
 - **[Mikrocontroller.net – KWB Kessel RS485 Protokoll](https://www.mikrocontroller.net/topic/274137)** – grundlegende Analyse des KWB-Comfort-3-Busprotokolls (Framing & Byte-Stuffing).
 - **[bimbar/pykwb](https://github.com/bimbar/pykwb)** – Pionierarbeit für die KWB-Anbindung an Home Assistant.
 
