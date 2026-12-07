@@ -1,0 +1,487 @@
+views:
+  - title: Übersicht
+    path: uebersicht
+    type: sections
+    icon: mdi:fire
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: binary_sensor.kwb_keine_storung
+        show_name: true
+        show_state: true
+        color: green
+      - type: entity
+        entity: binary_sensor.kwb_hauptantrieb
+        show_name: true
+        show_state: true
+        color: amber
+      - type: entity
+        entity: sensor.kwb_kessel_temperatur
+        show_name: true
+        show_state: true
+        color: deep-orange
+      - type: entity
+        entity: sensor.kwb_aussentemperatur
+        show_name: true
+        show_state: true
+        color: light-blue
+      - type: entity
+        entity: sensor.kwb_pelletverbrauch_heute
+        show_name: true
+        show_state: true
+        color: brown
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kessel & Verbrennung
+            heading_style: title
+            icon: mdi:fire
+          - type: tile
+            entity: sensor.kwb_kessel_temperatur
+            name: Kessel
+            color: deep-orange
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_rauchgastemperatur
+            name: Rauchgas
+            color: red
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_einschub_anteil
+            name: Einschub-Anteil
+            icon: mdi:gauge
+            color: amber
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_photodiode
+            name: Photodiode
+            icon: mdi:flare
+            color: orange
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_drehzahl_saugzug
+            name: Saugzug
+            icon: mdi:fan
+            color: blue-grey
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_drehzahl_lufter
+            name: Lüfter
+            icon: mdi:fan
+            color: cyan
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_unterdruck
+            name: Unterdruck
+            icon: mdi:gauge-low
+            color: indigo
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_cpu_temperatur
+            name: Steuerung CPU
+            icon: mdi:chip
+            color: grey
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_saugzug_soll
+            name: Saugzug Soll
+            icon: mdi:fan-chevron-up
+            color: blue-grey
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_lufter_soll
+            name: Lüfter Soll
+            icon: mdi:fan-chevron-up
+            color: cyan
+            grid_options:
+              columns: 6
+              rows: 1
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Puffer, Boiler & Heizkreis
+            heading_style: title
+            icon: mdi:water-thermometer
+          - type: tile
+            entity: sensor.kwb_puffer_1_oben_temperatur
+            name: Puffer oben
+            color: orange
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_puffer_2_unten_temperatur
+            name: Puffer unten
+            color: amber
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_boiler_0_temperatur
+            name: Warmwasser Boiler
+            icon: mdi:water-boiler
+            color: pink
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_hk1_vorlauf_temperatur
+            name: HK1 Vorlauf
+            icon: mdi:radiator
+            color: purple
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_kessel_rucklauf_temperatur
+            name: Kessel Rücklauf
+            color: blue
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_aussentemperatur
+            name: Außen
+            color: light-blue
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_pumpe_puffer
+            name: Pumpe Puffer
+            icon: mdi:pump
+            color: teal
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_einschubzeit_hauptantrieb
+            name: Einschubzeit
+            icon: mdi:timer-outline
+            color: brown
+            grid_options:
+              columns: 6
+              rows: 1
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pelletverbrauch & Leistung
+            heading_style: title
+            icon: mdi:sack
+          - type: tile
+            entity: sensor.kwb_heizleistung_geschatzt
+            name: Heizleistung (geschätzt)
+            icon: mdi:fire-circle
+            color: deep-orange
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_pelletverbrauch_aktuell
+            name: Verbrauch aktuell
+            icon: mdi:speedometer
+            color: brown
+            features:
+              - type: trend-graph
+                hours_to_show: 12
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: tile
+            entity: sensor.kwb_pelletverbrauch_heute
+            name: Pellets heute
+            icon: mdi:calendar-today
+            color: amber
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: tile
+            entity: sensor.kwb_pelletverbrauch_gesamt
+            name: Pellets gesamt
+            icon: mdi:sigma
+            color: orange
+            grid_options:
+              columns: 6
+              rows: 1
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.kwb_heizleistung_geschatzt
+                name: Leistung (kW)
+                color: "#e65100"
+              - entity: sensor.kwb_pelletverbrauch_aktuell
+                name: Verbrauch (kg/h)
+                color: "#6d4c41"
+            grid_options:
+              columns: full
+              rows: 4
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Temperaturverlauf (24h)
+            heading_style: title
+            icon: mdi:chart-line
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.kwb_kessel_temperatur
+                name: Kessel
+                color: "#e65100"
+              - entity: sensor.kwb_kessel_rucklauf_temperatur
+                name: Rücklauf
+                color: "#1e88e5"
+              - entity: sensor.kwb_puffer_1_oben_temperatur
+                name: Puffer oben
+                color: "#fb8c00"
+              - entity: sensor.kwb_puffer_2_unten_temperatur
+                name: Puffer unten
+                color: "#fdd835"
+              - entity: sensor.kwb_boiler_0_temperatur
+                name: Boiler
+                color: "#d81b60"
+              - entity: sensor.kwb_hk1_vorlauf_temperatur
+                name: HK1 Vorlauf
+                color: "#8e24aa"
+            grid_options:
+              columns: full
+              rows: 5
+          - type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.kwb_rauchgastemperatur
+                name: Rauchgas
+                color: "#c62828"
+              - entity: sensor.kwb_aussentemperatur
+                name: Außen
+                color: "#039be5"
+            grid_options:
+              columns: full
+              rows: 4
+
+  - title: Pumpen & Status
+    path: status
+    type: sections
+    icon: mdi:cog
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pumpen & Mischer
+            heading_style: title
+            icon: mdi:pump
+          - type: tile
+            entity: binary_sensor.kwb_puffer_pumpe
+            name: Puffer Pumpe
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_boiler_pumpe
+            name: Boiler Pumpe
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk1_pumpe
+            name: HK1 Pumpe
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk2_pumpe
+            name: HK2 Pumpe
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk1_mischer_auf
+            name: HK1 Mischer Auf
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk1_mischer_zu
+            name: HK1 Mischer Zu
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk2_mischer_auf
+            name: HK2 Mischer Auf
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hk2_mischer_zu
+            name: HK2 Mischer Zu
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_rucklaufmischer_auf
+            name: Rücklaufmischer Auf
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_rucklaufmischer_zu
+            name: Rücklaufmischer Zu
+            grid_options:
+              columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Antriebe & Brenner
+            heading_style: title
+            icon: mdi:engine
+          - type: tile
+            entity: binary_sensor.kwb_kessel_hauptrelais
+            name: Hauptrelais
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hauptschutz
+            name: Hauptschütz
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_hauptantrieb
+            name: Hauptantrieb
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_saugzug
+            name: Saugzug
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_zundung
+            name: Zündung
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_drehrost
+            name: Drehrost
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_reinigung
+            name: Reinigung
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_entaschung
+            name: Entaschung
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_raumaustragung
+            name: Raumaustragung
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_raumaustragung_saugturbine
+            name: Saugturbine
+            grid_options:
+              columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Sicherheit & Antriebsdaten
+            heading_style: title
+            icon: mdi:shield-check
+          - type: tile
+            entity: binary_sensor.kwb_keine_storung
+            name: Keine Störung
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_aschebehalter_ok
+            name: Aschebehälter OK
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_fullstandssensor
+            name: Füllstandssensor
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_turkontakt
+            name: Türkontakt
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: binary_sensor.kwb_sicherheitsthermostat
+            name: Sicherheitsthermostat
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_periodendauer_hauptantrieb
+            name: Periodendauer
+            icon: mdi:timer-sync-outline
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_einschubzeit_hauptantrieb
+            name: Einschubzeit
+            icon: mdi:timer-outline
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_einschub_anteil
+            name: Einschub-Anteil
+            icon: mdi:gauge
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.kwb_statuswert_83
+            name: Statuswert 83
+            icon: mdi:counter
+            grid_options:
+              columns: 6

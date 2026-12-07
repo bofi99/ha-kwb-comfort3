@@ -8,7 +8,7 @@ Im Gegensatz zur älteren Home-Assistant-Standard-Integration (`pykwb`) dekodier
 
 ## Voraussetzungen & Hardware-Einstellungen
 
-- **KWB Comfort 3** angeschlossen über **RS485 (Port 25)** an einen RS485-TCP-Adapter (z. B. Waveshare RS485-TO-ETH)
+- **KWB Comfort 3** angeschlossen über **RS485 (Port 25)** an einen RS485-TCP-Adapter (z. B. [Waveshare RS485-TO-ETH auf Amazon](https://www.amazon.de/dp/B0BGHVRMPJ?th=1))
 - **Adapter-Einstellungen:**
   - **Work Mode:** `TCP Server`
   - **Port:** z. B. `4196`
@@ -16,6 +16,25 @@ Im Gegensatz zur älteren Home-Assistant-Standard-Integration (`pykwb`) dekodier
   - **Data Bits:** `8` | **Parity:** `None` | **Stop Bits:** `1` (`8N1`)
   - **Flow Control:** `None`
   - **Protocol / Modbus Conversion:** `None` (reiner transparenter TCP-Stream)
+
+> **Erste Inbetriebnahme (Waveshare):** Für die erstmalige Einrichtung empfiehlt sich das kostenlose Windows-Tool **VirCom** (auf der Waveshare-Wiki-Seite zum Adapter erhältlich). Damit wird der Adapter automatisch im Netzwerk gefunden – dort lässt sich die gewünschte IP-Adresse (oder DHCP) vergeben sowie Modus (`TCP Server`), Port (`4196`) und serielle Schnittstelle (`19200, 8N1`) bequem einstellen. Danach ist der Adapter auch direkt über sein Webinterface erreichbar.
+
+---
+
+## Verkabelung (KWB Comfort 3 → Waveshare RS485-TO-ETH)
+
+Der Anschluss erfolgt an **Port 25** (RS485-Bus / Fernbedienungsanschluss) der KWB Comfort 3. Die RS485-Datenverbindung wird als reine 2-Draht-Leitung (ohne RS485-GND/Erde) geführt; der Waveshare kann direkt über die 24V-DC-Fernbedienungsversorgung gespeist werden:
+
+| KWB Comfort 3 (Port 25 / BUS) | Waveshare RS485-TO-ETH | Hinweis |
+|---|---|---|
+| **RS485 A (+)** | **A (485+)** | Datenleitung A |
+| **RS485 B (-)** | **B (485-)** | Datenleitung B |
+| **24V DC (FB-Versorgung +)** | **V+ / 24V (+)** | Spannungsversorgung positiv |
+| **GND (FB-Versorgung -)** | **V- / GND (-)** | Spannungsversorgung negativ |
+
+> **Hinweis:** Polarität bei 24V DC (`+`/`-`) beachten und niemals 24V auf die RS485-Klemmen (`A`/`B`) legen. Falls keine Daten ankommen (ACT-LED blinkt nicht), einfach **A und B** tauschen.
+
+![KWB Comfort 3 Anschluss Bus/24VDC FB-Versorgung (Port 25)](images/kwb_port25.jpg)
 
 ---
 
@@ -108,9 +127,29 @@ Danach **Home Assistant neu starten**. *(Beim ersten „Konfiguration prüfen“
 
 ---
 
+## Fertiges Dashboard importieren
+
+In [`examples/dashboard_heizung.yaml`](examples/dashboard_heizung.yaml) liegt eine fertige Dashboard-Vorlage (2 Ansichten: **Übersicht** & **Pumpen & Status**, inkl. 24h-Temperaturverlauf und Pelletverbrauch):
+
+1. In Home Assistant unter **Einstellungen → Dashboards → Dashboard hinzufügen** ein neues Dashboard anlegen (z. B. Titel `Heizung`, Icon `mdi:fire`).
+2. Das neue Dashboard öffnen → oben rechts auf **Stift (Bearbeiten)** → **⋮ → Raw-Konfigurationseditor**.
+3. Den kompletten Inhalt von `examples/dashboard_heizung.yaml` einfügen und auf **Speichern** klicken.
+
+---
+
 ## Fehlerbehebung
 
 - **Alle Sensoren bleiben `unavailable`:**
   - Prüfe im Adapter: `19200 8N1`, Modus `TCP Server`, `Protocol: None`.
   - Falls am Adapter keine Daten ankommen: RS485-Adern **A und B tauschen**.
   - Stelle sicher, dass kein anderer Client (z. B. PuTTY oder die alte `platform: kwb`-Integration) die einzige TCP-Verbindung des Adapters blockiert.
+
+---
+
+## Hinweis & Haftungsausschluss (Disclaimer)
+
+- Diese Integration, die Dashboard-Vorlage und die Dokumentation wurden mit Hilfe von **Gemini** erstellt.
+- Es handelt sich um ein **inoffizielles Community-Projekt**, das in keiner Verbindung zur KWB Energiesysteme GmbH steht und von KWB weder unterstützt noch geprüft wird.
+- Die Nutzung der Software sowie sämtliche Arbeiten an der Verkabelung erfolgen **auf eigene Gefahr**. Es wird keinerlei Gewährleistung oder Haftung für etwaige Schäden an der Heizungsanlage, Steuerung, Hardware oder für fehlerhafte Mess-/Verbrauchswerte übernommen.
+- Die Integration arbeitet **rein lesend** (passives Mithören auf dem RS485-Bus) und sendet keine Steuerbefehle an die Heizung.
+
