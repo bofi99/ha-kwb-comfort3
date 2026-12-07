@@ -34,7 +34,7 @@ Der Anschluss erfolgt an **Port 25** (RS485-Bus / Fernbedienungsanschluss) der K
 
 > **Hinweis:** Polarität bei 24V DC (`+`/`-`) beachten und niemals 24V auf die RS485-Klemmen (`A`/`B`) legen. Falls keine Daten ankommen (ACT-LED blinkt nicht), einfach **A und B** tauschen.
 
-![KWB Comfort 3 Anschluss Bus/24VDC FB-Versorgung (Port 25)](images/kwb_port25.jpg)
+<img src="images/kwb_port25.jpg" alt="KWB Comfort 3 Anschluss Bus/24VDC FB-Versorgung (Port 25)" width="350" />
 
 ---
 
@@ -134,6 +134,11 @@ In [`examples/dashboard_heizung.yaml`](examples/dashboard_heizung.yaml) liegt ei
 1. In Home Assistant unter **Einstellungen → Dashboards → Dashboard hinzufügen** ein neues Dashboard anlegen (z. B. Titel `Heizung`, Icon `mdi:fire`).
 2. Das neue Dashboard öffnen → oben rechts auf **Stift (Bearbeiten)** → **⋮ → Raw-Konfigurationseditor**.
 3. Den kompletten Inhalt von `examples/dashboard_heizung.yaml` einfügen und auf **Speichern** klicken.
+
+<p>
+  <img src="images/Screenshot_Dashboard1.png" alt="KWB Heizung Dashboard – Übersicht" width="450" />
+  <img src="images/Screenshot_Dashboard2.png" alt="KWB Heizung Dashboard – Pumpen & Status" width="450" />
+</p>
 
 ---
 
