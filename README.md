@@ -4,6 +4,10 @@ Custom-Integration für **KWB-Heizungen mit Comfort-3-Steuerung** (RS485-Bus an 
 
 Im Gegensatz zur älteren Home-Assistant-Standard-Integration (`pykwb`) dekodiert diese Integration die **95-Byte-`SENSE`- (`0x20`)** und **29-Byte-`CTRL`-Telegramme (`0x21`)** inkl. `0x02 0x00`-Byte-Stuffing, benötigt keine externen Python-Pakete und verbindet sich bei Verbindungsabbrüchen automatisch neu.
 
+### Getestet mit
+- **Kesseltyp:** KWB Easyfire EF2 GS 15 (Steuerung Comfort 3)
+- **Softwareversion:** `KWBEF 3.119.1`
+
 ---
 
 ## Voraussetzungen & Hardware-Einstellungen
