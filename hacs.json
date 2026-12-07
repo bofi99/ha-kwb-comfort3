@@ -1,0 +1,5 @@
+{
+  "name": "KWB Comfort 3 (RS485/TCP)",
+  "render_readme": true,
+  "homeassistant": "2024.1.0"
+}

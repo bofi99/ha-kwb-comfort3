@@ -1,0 +1,9 @@
+{
+  "domain": "kwb_comfort3",
+  "name": "KWB Comfort 3 (RS485/TCP)",
+  "codeowners": [],
+  "documentation": "https://www.home-assistant.io/integrations/kwb/",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.2.0"
+}
