@@ -51,8 +51,18 @@ Füge folgenden Block ganz links (ohne Einrückung) in deine `configuration.yaml
 
 ```yaml
 kwb_comfort3:
-  host: 192.168.178.xxx
+  host: 192.168.178.172
   port: 4196
+  # Optional: Kalibrierung der Pellet-Verbrauchsschätzung
+  pellet_kg_per_hour: 12.0   # kg/h bei 100 % Dauerlauf der Einschubschnecke (Standard: 12.0)
+  pellet_kwh_per_kg: 4.3     # Thermischer Heizwert in kWh/kg inkl. Wirkungsgrad (Standard: 4.3)
+```
+
+### Kalibrierung der Pellet-Verbrauchsschätzung
+Der Verbrauch wird laufend über das Verhältnis `Einschubzeit / Periodendauer` der Förderschnecke integriert. Vergleiche nach 1–2 Wochen den aufsummierten Wert (`KWB Pelletverbrauch Gesamt`) mit der Verbrauchsanzeige an deiner KWB-Steuerung und passe den Faktor einmalig an:
+
+```text
+neuer_pellet_kg_per_hour = alter_wert × (KWB_Anzeige_kg / HA_Anzeige_kg)
 ```
 
 > **Hinweis:** Falls du zuvor die eingebaute Integration `sensor: - platform: kwb` eingetragen hattest, entferne diesen Block vorher, damit nur eine TCP-Verbindung zum RS485-Adapter offen ist.
@@ -85,6 +95,10 @@ Danach **Home Assistant neu starten**. *(Beim ersten „Konfiguration prüfen“
 | `KWB Periodendauer Hauptantrieb` | Zykluszeit Einschubschnecke | s |
 | `KWB Einschubzeit Hauptantrieb` | Laufzeit Einschubschnecke pro Zyklus | s |
 | `KWB Einschub Anteil` | Berechnetes Verhältnis Einschubzeit / Periodendauer | % |
+| `KWB Pelletverbrauch Aktuell` | Geschätzter aktueller Pelletverbrauch | kg/h |
+| `KWB Heizleistung Geschätzt` | Geschätzte thermische Kesselleistung | kW |
+| `KWB Pelletverbrauch Heute` | Geschätzter Tagesverbrauch (setzt um Mitternacht zurück) | kg |
+| `KWB Pelletverbrauch Gesamt` | Geschätzter Gesamtverbrauch (neustartfest, `total_increasing`) | kg |
 | `KWB Raw CTRL` / `KWB Raw SENSE` | Roh-Telegramme als Hex (Diagnose) | — |
 
 ### Binärsensoren (`binary_sensor.*`)

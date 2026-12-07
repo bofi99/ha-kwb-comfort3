@@ -16,7 +16,15 @@ from homeassistant.helpers.discovery import async_load_platform
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.typing import ConfigType
 
-from .const import DEFAULT_PORT, DOMAIN, SIGNAL_UPDATE
+from .const import (
+    CONF_PELLET_KG_PER_HOUR,
+    CONF_PELLET_KWH_PER_KG,
+    DEFAULT_PELLET_KG_PER_HOUR,
+    DEFAULT_PELLET_KWH_PER_KG,
+    DEFAULT_PORT,
+    DOMAIN,
+    SIGNAL_UPDATE,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -26,6 +34,12 @@ CONFIG_SCHEMA = vol.Schema(
             {
                 vol.Required(CONF_HOST): cv.string,
                 vol.Optional(CONF_PORT, default=DEFAULT_PORT): cv.port,
+                vol.Optional(
+                    CONF_PELLET_KG_PER_HOUR, default=DEFAULT_PELLET_KG_PER_HOUR
+                ): vol.Coerce(float),
+                vol.Optional(
+                    CONF_PELLET_KWH_PER_KG, default=DEFAULT_PELLET_KWH_PER_KG
+                ): vol.Coerce(float),
             }
         )
     },
@@ -39,7 +53,13 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         return True
 
     conf = config[DOMAIN]
-    hub = KwbComfort3Hub(hass, conf[CONF_HOST], conf[CONF_PORT])
+    hub = KwbComfort3Hub(
+        hass,
+        conf[CONF_HOST],
+        conf[CONF_PORT],
+        pellet_kg_per_hour=conf[CONF_PELLET_KG_PER_HOUR],
+        pellet_kwh_per_kg=conf[CONF_PELLET_KWH_PER_KG],
+    )
     hass.data[DOMAIN] = hub
 
     hub.start()
@@ -57,10 +77,19 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 class KwbComfort3Hub:
     """Async TCP client that reads and decodes KWB Comfort 3 RS485 frames."""
 
-    def __init__(self, hass: HomeAssistant, host: str, port: int) -> None:
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        host: str,
+        port: int,
+        pellet_kg_per_hour: float = DEFAULT_PELLET_KG_PER_HOUR,
+        pellet_kwh_per_kg: float = DEFAULT_PELLET_KWH_PER_KG,
+    ) -> None:
         self.hass = hass
         self.host = host
         self.port = port
+        self.pellet_kg_per_hour = pellet_kg_per_hour
+        self.pellet_kwh_per_kg = pellet_kwh_per_kg
         self.available: bool = False
         self.sense_frame: bytes | None = None
         self.ctrl_frame: bytes | None = None
